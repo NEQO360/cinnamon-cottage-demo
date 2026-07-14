@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms &amp; Reserve — Cinnamon Cottage Bentota</title>
+<meta name="description" content="Check live availability for all 5 rooms at Cinnamon Cottage Bentota and send a reservation request.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Cinnamon <span>Cottage</span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reserve.html" class="active">Rooms &amp; Reserve</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="reserve.html" class="btn btn-outline-dark">Check Availability</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Rooms &amp; Reserve</div>
+    <h1>Choose a room, check the dates, send a request</h1>
+    <p>Availability below is kept in sync with our Airbnb calendar, so what you see here matches what's actually free. Reservation requests are confirmed by the host directly — no card details, no charge, no bots.</p>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Step 1</div>
+      <h2>Pick a room</h2>
+    </div>
+    <div class="grid grid-3" id="roomList"><!-- injected by booking.js --></div>
+  </div>
+</section>
+
+<section class="section--tight section--sand">
+  <div class="container grid grid-2" style="align-items:start;">
+    <div>
+      <div class="eyebrow">Step 2</div>
+      <h2>Check availability</h2>
+      <div class="calendar-wrap">
+        <div class="calendar-head">
+          <h3 id="calRoomLabel">Select a room above</h3>
+          <div class="calendar-nav">
+            <button type="button" id="calPrev" aria-label="Previous month">&#8249;</button>
+            <span id="calMonthLabel" style="font-weight:500; align-self:center; min-width:130px; text-align:center; display:inline-block;">—</span>
+            <button type="button" id="calNext" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"><!-- injected by calendar.js --></div>
+        <div class="calendar-legend">
+          <span><i class="dot available"></i> Available</span>
+          <span><i class="dot blocked"></i> Booked (Airbnb / direct)</span>
+          <span><i class="dot selected"></i> Your selection</span>
+        </div>
+        <div class="sync-note"><i class="sync-dot"></i> <span id="syncNote">Synced with Airbnb calendar</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">Step 3</div>
+      <h2>Request your reservation</h2>
+      <form class="card" id="bookingForm" novalidate>
+       <div id="bookingFields">
+        <div class="field">
+          <label for="bRoom">Room</label>
+          <select id="bRoom" name="room" required></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bCheckIn">Check-in</label>
+            <input type="date" id="bCheckIn" name="checkIn" required>
+          </div>
+          <div class="field">
+            <label for="bCheckOut">Check-out</label>
+            <input type="date" id="bCheckOut" name="checkOut" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bGuests">Guests</label>
+            <input type="number" id="bGuests" name="guests" min="1" max="4" value="2" required>
+          </div>
+          <div class="field">
+            <label for="bName">Full name</label>
+            <input type="text" id="bName" name="name" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bEmail">Email</label>
+            <input type="email" id="bEmail" name="email" required>
+          </div>
+          <div class="field">
+            <label for="bPhone">Phone / WhatsApp</label>
+            <input type="tel" id="bPhone" name="phone">
+          </div>
+        </div>
+        <div class="field">
+          <label>Add to your stay</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="meals"> Home-cooked meals (lunch/dinner)</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="safari"> Boat river safari (Rs. 4,000/hr)</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="bbq"> Garden BBQ setup</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="bikes"> Bicycles</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="yoga"> Morning yoga session</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="transfer"> Airport transfer</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bNotes">Special requests</label>
+          <textarea id="bNotes" name="notes" rows="3" placeholder="Dietary needs, celebration, arrival time, etc."></textarea>
+        </div>
+        <div id="bookingSummary" class="form-note" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:1rem;" id="bookingSubmit">Send Reservation Request</button>
+        <p class="form-note">Demo form — no live booking engine or payment is connected. See README for how to wire real email delivery and a live Airbnb calendar sync.</p>
+       </div>
+        <div class="form-success" id="bookingSuccess">
+          <div class="icon">🌴</div>
+          <h3>Request sent!</h3>
+          <p>We've noted your requested dates for <strong id="successRoom"></strong>. The host will confirm availability and any add-ons by email within a few hours.</p>
+          <p style="font-size:0.8rem;" id="successDates"></p>
+          <button type="button" class="btn btn-outline-dark" id="bookAnotherBtn">Make another request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/main.js"></script>
+<script src="data/availability.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
